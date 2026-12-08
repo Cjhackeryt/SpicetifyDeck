@@ -12,6 +12,7 @@ Control Spotify from Macro Deck using Spicetify. Use your existing Spotify sign-
 - Change shuffle, repeat, mute, and liked-song settings.
 - Play tracks, albums, playlists, radio, and Liked Songs; manage the queue.
 - Use live deck values for playback, track and album details, playlist or radio context, queue tracks, and liked status.
+- Share the current playback snapshot with local integrations at `http://127.0.0.1:<bridge-port>/spicetify/bridge/state`.
 - Show the current track's artwork through Macro Deck's music-player display.
 
 ## What you need
@@ -28,6 +29,8 @@ Control Spotify from Macro Deck using Spicetify. Use your existing Spotify sign-
 4. Start Spotify again.
 
 The install action configures the bridge for you. If Spotify is open, the plugin won't apply changes to it; quit Spotify and run the action again when prompted.
+
+The playback snapshot endpoint listens on loopback only. It is intended for integrations running on the same computer.
 
 ## If Spotify does not connect
 
