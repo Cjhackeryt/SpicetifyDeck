@@ -7,6 +7,7 @@ public sealed class BridgeEndpoint(ILogger logger)
 	public const string SocketPath = "/spicetify/bridge/socket";
 	public const string ScriptPath = "/spicetify/bridge.js";
 	public const string StatusPath = "/spicetify/bridge/status";
+	public const string StatePath = "/spicetify/bridge/state";
 		public const int DefaultPort = 8975;
 
 		public const int PortScanCount = 10;

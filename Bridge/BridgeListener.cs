@@ -17,7 +17,8 @@ internal sealed class BridgeListener(
 	BridgeScriptGenerator generator,
 	BridgeCredentials credentials,
 	PluginSettings settings,
-	Serilog.ILogger logger) : IHostedService, IAsyncDisposable
+	Serilog.ILogger logger,
+	SpotifyStateManager? state = null) : IHostedService, IAsyncDisposable
 {
 	private static readonly TimeSpan WebSocketKeepAliveInterval = TimeSpan.FromSeconds(15);
 	private static readonly TimeSpan WebSocketKeepAliveTimeout = TimeSpan.FromSeconds(45);
@@ -193,5 +194,14 @@ internal sealed class BridgeListener(
 				socketUrl = endpoint.SocketUrl,
 			});
 		});
+
+		if (state is not null)
+		{
+			app.MapGet(BridgeEndpoint.StatePath, (HttpContext http) =>
+			{
+				http.Response.ContentType = "application/json";
+				return http.Response.WriteAsJsonAsync(state.Current);
+			});
+		}
 	}
 }
