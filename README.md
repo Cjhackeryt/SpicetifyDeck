@@ -1,5 +1,7 @@
 # SpicetifyDeck
 
+[<img alt="Open in the Macro Deck Store" src="https://assets.macro-deck.app/branding/Open%20in%20the%20Macro%20Deck%20Store%20Badge%20Light.png" height="56">](https://macro-deck.app/store/com.cjhackeryt.spicetifydeck)
+
 Control Spotify from Macro Deck using Spicetify. Use your existing Spotify sign-in; no developer account, API key, or extra Spotify login is needed.
 
 <img width="1442" height="734" alt="image" src="https://github.com/user-attachments/assets/16d43820-1d27-42a3-aeca-b14c7ce35794" />
