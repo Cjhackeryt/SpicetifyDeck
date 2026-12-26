@@ -214,6 +214,50 @@ public sealed class BridgeInstallationTests : IDisposable
 	}
 
 	[Fact]
+	public void FlatpakFlagsAreAddedWithoutReplacingExistingFlags()
+	{
+		Directory.CreateDirectory(_root);
+		var path = Path.Combine(_root, FlatpakSpotifyFlags.FileName);
+		File.WriteAllText(path, "--disable-gpu\n");
+
+		var result = FlatpakSpotifyFlags.EnsureAt(_root);
+
+		Assert.True(result.Succeeded);
+		Assert.True(result.Changed);
+		Assert.Equal(
+			[
+				"--disable-gpu",
+				"--disable-renderer-backgrounding",
+				"--disable-backgrounding-occluded-windows",
+				"--disable-background-timer-throttling",
+			],
+			File.ReadAllLines(path));
+	}
+
+	[Fact]
+	public void FlatpakFlagsAreNotDuplicated()
+	{
+		Directory.CreateDirectory(_root);
+		var path = Path.Combine(_root, FlatpakSpotifyFlags.FileName);
+		File.WriteAllLines(path, FlatpakSpotifyFlags.ChromiumFlags);
+
+		var result = FlatpakSpotifyFlags.EnsureAt(_root);
+
+		Assert.True(result.Succeeded);
+		Assert.False(result.Changed);
+		Assert.Equal(FlatpakSpotifyFlags.ChromiumFlags, File.ReadAllLines(path));
+	}
+
+	[Fact]
+	public void MissingFlatpakConfigDirectoryIsNotChanged()
+	{
+		var result = FlatpakSpotifyFlags.EnsureAt(Path.Combine(_root, "missing"));
+
+		Assert.True(result.Succeeded);
+		Assert.False(result.Changed);
+	}
+
+	[Fact]
 	public void AFailedCommandSummarisesWhatTheCliSaid()
 	{
 		var failure = new CliResult(false, "spicetify v2.45.1\nError: spotify_path is invalid\n", 1);

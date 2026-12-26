@@ -208,6 +208,16 @@ public sealed class SpicetifyBridgeService(
 			return Fail("The bridge listener is not running yet. Try again in a moment.", steps);
 		}
 
+		var flatpakFlags = FlatpakSpotifyFlags.Ensure();
+		if (flatpakFlags.Changed)
+		{
+			steps.Add($"Enabled Chromium background-state flags in {flatpakFlags.Message}.");
+		}
+		else if (!flatpakFlags.Succeeded)
+		{
+			steps.Add($"Could not write the Flatpak Spotify Chromium flags: {flatpakFlags.Message}");
+		}
+
 		if (!rotateToken && !forceRepair && IsSynchronized(location))
 		{
 			steps.Add("The bridge file, the Spicetify configuration and the copy in the client all already match this run.");
@@ -550,6 +560,16 @@ public sealed class SpicetifyBridgeService(
 		{
 			return null;
 		}
+
+			var flatpakFlags = FlatpakSpotifyFlags.Ensure();
+			if (flatpakFlags.Changed)
+			{
+				_logger.Information("Enabled Chromium background-state flags in {Path}. Spotify must restart for them to take effect.", flatpakFlags.Message);
+			}
+			else if (!flatpakFlags.Succeeded)
+			{
+				_logger.Warning("Could not write the Flatpak Spotify Chromium flags: {Reason}", flatpakFlags.Message);
+			}
 
 		if (generator.IsCurrent(path) && IsLoadedByClient())
 		{

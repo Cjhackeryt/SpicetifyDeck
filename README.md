@@ -29,6 +29,8 @@ Control Spotify from Macro Deck using Spicetify. Use your existing Spotify sign-
 
 The install action configures the bridge for you. If Spotify is open, the plugin won't apply changes to it; quit Spotify and run the action again when prompted.
 
+On Linux Flatpak, the install and repair actions also add Chromium flags that keep Spotify state updates running while the window is hidden to the tray. Restart Spotify after the configuration changes.
+
 ## If Spotify does not connect
 
 1. Quit Spotify completely and start it again.
